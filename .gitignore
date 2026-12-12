@@ -1,0 +1,25 @@
+# Catatan agen AI (lokal)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Bobot model pretrained (diunduh lewat skrip)
+weights/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
