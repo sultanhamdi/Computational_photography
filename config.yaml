@@ -1,0 +1,26 @@
+# Semua path relatif terhadap letak file ini.
+seed: 42
+max_side: 1024        # sisi terpanjang saat diproses; JANGAN diubah setelah membuat anotasi alpha
+
+parameter:
+  trimap_width: 20    # setengah lebar wilayah unknown (piksel), dipakai jika trimap dibuat dari mask
+  epsilon: 1.0e-7     # regularisasi closed-form matting
+  feather: 3          # radius blur alpha (piksel); 0 = tanpa feathering
+  poisson_dilate: 5   # pelebaran mask Poisson (piksel)
+  strength: 1.0       # kekuatan harmonization: 0 = tidak ada, 1 = penuh
+
+ablation_trimap_width: [5, 10, 20, 40, 80]
+
+# Isi setelah memotret. Contoh satu pasangan:
+#
+# pasangan:
+#   - id: boneka_taman
+#     fg: data/raw/boneka_kamar.jpg
+#     bg: data/raw/taman.jpg
+#     trimap: data/anotasi/boneka_trimap.png
+#     posisi: {tinggi: 0.6, x: 0.5, y: 0.95}   # tinggi objek, tengah-x, dan dasar objek (pecahan ukuran latar)
+#     acuan: data/raw/boneka_di_taman.jpg      # opsional: objek benar-benar dipotret di lokasi target
+#     zoom: [300, 200, 200, 200]               # opsional: x, y, lebar, tinggi pada komposit
+#     alpha_crop:                              # opsional: anotasi alpha manual, koordinat pada foto fg
+#       - {kotak: [400, 150, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
+pasangan: []
