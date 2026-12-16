@@ -26,3 +26,6 @@ desktop.ini
 
 # Uji
 .pytest_cache/
+
+# Catatan pribadi
+CATATAN.md
