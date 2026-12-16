@@ -4,6 +4,7 @@ import random
 import sys
 from pathlib import Path
 
+import cv2
 import numpy as np
 import pandas as pd
 import yaml
@@ -14,11 +15,22 @@ from src.citra import baca_abu, baca_rgb, simpan
 from src.matting import closed_form, rapikan_trimap, trimap_dari_mask
 from src.metrik import psnr_ssim_lpips, sad_mse
 from src.pipeline import jalankan
+from src.sejajar import sejajarkan
 
 
 def potong(img, kotak):
     x, y, w, h = kotak
     return img[y:y + h, x:x + w]
+
+
+def irisan(kotak_xyxy, kotak_xywh):
+    """Kotak objek (x0, y0, x1, y1) yang dipotong ke dalam area valid (x, y, w, h)."""
+    x, y, w, h = kotak_xywh
+    x0, y0 = max(kotak_xyxy[0], x), max(kotak_xyxy[1], y)
+    x1, y1 = min(kotak_xyxy[2], x + w), min(kotak_xyxy[3], y + h)
+    if x0 >= x1 or y0 >= y1:
+        raise ValueError("Objek berada di luar area yang ada di kedua foto; periksa posisi di config.yaml.")
+    return x0, y0, x1 - x0, y1 - y0
 
 
 def baca_crop(pasangan, akar, trimap):
@@ -65,13 +77,18 @@ def proses(pasangan, cfg, akar, out, tabel):
     panel_acuan = {}
     if pasangan.get("acuan"):
         acuan = baca_rgb(akar / pasangan["acuan"], sisi)
-        if acuan.shape != bg.shape:
-            raise ValueError(f"{nama}: ukuran foto acuan {acuan.shape} berbeda dengan latar {bg.shape}")
+        seluruh = (0, 0, bg.shape[1], bg.shape[0])
+        if pasangan.get("sejajarkan"):
+            # Objek tidak dipakai untuk menyamakan exposure; posisi di config harus mirip posisi di acuan
+            objek = cv2.dilate((r["alpha_kanvas"] > 0.05).astype(np.uint8), np.ones((51, 51), np.uint8)) > 0
+            acuan, seluruh = sejajarkan(acuan, bg, abaikan=objek)
+        elif acuan.shape != bg.shape:
+            raise ValueError(f"{nama}: ukuran foto acuan {acuan.shape} berbeda dengan latar {bg.shape}. "
+                             "Tambahkan 'sejajarkan: true' bila HP sempat bergeser.")
         panel_acuan = {"Acuan": acuan}
-        x0, y0, x1, y1 = kotak_objek(r["alpha_kanvas"])
         for metode, img in r["komposit"].items():
-            for wilayah, k in (("seluruh citra", (0, 0, bg.shape[1], bg.shape[0])),
-                               ("kotak objek", (x0, y0, x1 - x0, y1 - y0))):
+            for wilayah, k in (("seluruh citra", seluruh),
+                               ("kotak objek", irisan(kotak_objek(r["alpha_kanvas"]), seluruh))):
                 tabel["komposit"].append({"pasangan": nama, "metode": metode, "wilayah": wilayah,
                                           **psnr_ssim_lpips(potong(img, k), potong(acuan, k))})
 

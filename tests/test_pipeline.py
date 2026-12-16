@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
+from PIL import Image
 
 AKAR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AKAR))
@@ -142,6 +143,26 @@ def test_run_all_menghasilkan_semua_tabel(berkas):
     assert len(pd.read_csv(berkas / "a/tabel/komposit.csv")) == 8
     for g in ("uji_grid", "uji_zoom", "ablation"):
         assert (berkas / "a/gambar" / f"{g}.png").exists()
+
+
+def test_run_all_acuan_bergeser_disejajarkan(berkas):
+    """Acuan yang digeser dan digelapkan harus memberi skor yang hampir sama dengan acuan sempurna."""
+    acuan = np.asarray(Image.open(berkas / "acuan.png"), float) / 255
+    geser = cv2.warpAffine(acuan, np.float32([[1, 0, 12], [0, 1, -8]]), (360, 300), borderMode=cv2.BORDER_REFLECT)
+    simpan(berkas / "acuan_geser.png", geser * 0.75 + 0.05)
+
+    cfg = yaml.safe_load((AKAR / "config.yaml").read_text(encoding="utf-8"))
+    dasar = {"id": "uji", "fg": "fg.png", "bg": "bg.png", "trimap": "trimap.png",
+             "posisi": {"tinggi": 0.62, "x": 0.5, "y": 0.81}}
+    psnr = {}
+    for nama, tambahan in (("sempurna", {"acuan": "acuan.png"}),
+                           ("geser", {"acuan": "acuan_geser.png", "sejajarkan": True})):
+        cfg["pasangan"] = [{**dasar, **tambahan}]
+        (berkas / "c.yaml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
+        run_all.main(["--config", str(berkas / "c.yaml"), "--out", str(berkas / nama)])
+        df = pd.read_csv(berkas / nama / "tabel" / "komposit.csv")
+        psnr[nama] = df[(df.metode == "Feathering") & (df.wilayah == "seluruh citra")].PSNR.item()
+    assert psnr["geser"] > psnr["sempurna"] - 4
 
 
 def test_demo_input_baru(berkas):

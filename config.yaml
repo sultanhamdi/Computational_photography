@@ -20,6 +20,7 @@ ablation_trimap_width: [5, 10, 20, 40, 80]
 #     trimap: data/anotasi/boneka_trimap.png
 #     posisi: {tinggi: 0.6, x: 0.5, y: 0.95}   # tinggi objek, tengah-x, dan dasar objek (pecahan ukuran latar)
 #     acuan: data/raw/boneka_di_taman.jpg      # opsional: objek benar-benar dipotret di lokasi target
+#     sejajarkan: true                         # opsional: luruskan acuan + samakan exposure (HP sempat bergeser)
 #     zoom: [300, 200, 200, 200]               # opsional: x, y, lebar, tinggi pada komposit
 #     alpha_crop:                              # opsional: anotasi alpha manual, koordinat pada foto fg
 #       - {kotak: [400, 150, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
