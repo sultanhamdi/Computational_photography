@@ -16,6 +16,7 @@ from src.matting import closed_form, rapikan_trimap, trimap_dari_mask
 from src.metrik import psnr_ssim_lpips, sad_mse
 from src.pipeline import jalankan
 from src.sejajar import sejajarkan
+from survei import tulis_hasil
 
 
 def potong(img, kotak):
@@ -130,6 +131,7 @@ def main(argv=None):
         print(f"\n[{nama}]\n{df.round(4).to_string(index=False)}")
         if nama == "ablation":
             gambar.grafik_ablation(args.out / "gambar" / "ablation.png", df)
+    tulis_hasil(Path(__file__).parent / "survei", args.out / "tabel")
     print("\nSelesai. Hasil ada di", args.out)
 
 

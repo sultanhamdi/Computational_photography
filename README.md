@@ -39,6 +39,8 @@ python demo.py --fg objek.jpg --mask mask.png --bg latar.jpg --feather 15 --trim
 
 Daftar parameter: `python demo.py --help`. Uji otomatis: `python -m pytest`.
 
+Survei responden: `python survei.py` membuat soal berurutan acak di `survei/`. Setelah `survei/suara.csv` diisi, `python survei.py --hitung` (atau `run_all.py`) menulis jumlah suara ke `results/tabel/survei.csv`.
+
 ## Menambah data
 
 1. Simpan foto asli dengan EXIF utuh di `data/raw/`.
@@ -55,6 +57,7 @@ Daftar parameter: `python demo.py --help`. Uji otomatis: `python -m pytest`.
 | `src/harmonization.py` | Pencocokan mean dan deviasi standar Lab |
 | `src/pipeline.py` | Urutan lengkap, dipakai `run_all.py` dan `demo.py` |
 | `src/metrik.py` | SAD, MSE, PSNR, SSIM, LPIPS |
+| `survei.py` | Gambar soal survei, kunci, dan penghitungan suara |
 
 ## Izin foto
 
