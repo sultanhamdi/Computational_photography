@@ -62,8 +62,8 @@ pasangan:
     trimap: data/anotasi/boneka_trimap.png
     posisi: {tinggi: 0.6, x: 0.45, y: 0.93}
     zoom: [180, 300, 200, 200]                 # telinga dan kepala
-    # alpha_crop:                              # aktifkan setelah crop kedua selesai
-    #   - {kotak: [500, 390, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
+    alpha_crop:
+      - {kotak: [500, 390, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
 
   - id: boneka_dark
     fg: data/raw/obj_boneka.jpg
