@@ -1,0 +1,11 @@
+crop,trimap_width,SAD,MSE
+mouse_pola #1,5,165.8195,0.0135
+mouse_pola #1,10,215.7458,0.0166
+mouse_pola #1,20,305.5521,0.0228
+mouse_pola #1,40,529.1065,0.0520
+mouse_pola #1,80,614.0115,0.0636
+boneka_yellow #1,5,367.8459,0.0122
+boneka_yellow #1,10,437.7182,0.0137
+boneka_yellow #1,20,613.1529,0.0173
+boneka_yellow #1,40,862.3694,0.0247
+boneka_yellow #1,80,1416.5879,0.0517

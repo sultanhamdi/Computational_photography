@@ -1,0 +1,17 @@
+pasangan,metode,wilayah,PSNR,SSIM,LPIPS
+mouse_pola,Feathering,seluruh citra,21.2214,0.7533,0.1706
+mouse_pola,Feathering,kotak objek,16.8809,0.5391,0.3487
+mouse_pola,Feathering + harmonization,seluruh citra,20.5224,0.7371,0.1733
+mouse_pola,Feathering + harmonization,kotak objek,14.8662,0.3849,0.3752
+mouse_pola,Poisson,seluruh citra,20.6225,0.7398,0.1783
+mouse_pola,Poisson,kotak objek,15.1159,0.4122,0.4068
+mouse_pola,Poisson + harmonization,seluruh citra,20.2911,0.7312,0.1821
+mouse_pola,Poisson + harmonization,kotak objek,14.3064,0.3313,0.4345
+buku_yellow,Feathering,seluruh citra,10.2044,0.5791,0.5430
+buku_yellow,Feathering,kotak objek,8.0869,0.4684,0.6417
+buku_yellow,Feathering + harmonization,seluruh citra,9.5184,0.5497,0.5403
+buku_yellow,Feathering + harmonization,kotak objek,7.3217,0.4143,0.6364
+buku_yellow,Poisson,seluruh citra,9.4068,0.5549,0.5182
+buku_yellow,Poisson,kotak objek,7.1977,0.4240,0.5991
+buku_yellow,Poisson + harmonization,seluruh citra,9.0672,0.5428,0.5329
+buku_yellow,Poisson + harmonization,kotak objek,6.8247,0.4015,0.6274

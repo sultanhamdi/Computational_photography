@@ -1,0 +1,5 @@
+crop,alpha,SAD,MSE
+mouse_pola #1,closed-form,210.8833,0.0163
+mouse_pola #1,closed-form + feathering,283.8863,0.0198
+boneka_yellow #1,closed-form,516.9639,0.0160
+boneka_yellow #1,closed-form + feathering,638.2504,0.0188

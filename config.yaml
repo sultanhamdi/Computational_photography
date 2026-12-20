@@ -25,7 +25,7 @@ ablation_trimap_width: [5, 10, 20, 40, 80]
 #     alpha_crop:                              # opsional: anotasi alpha manual, koordinat pada foto fg
 #       - {kotak: [400, 150, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
 
-# DRAF: posisi pasangan beracuan diukur dari foto acuannya; posisi dan zoom lainnya masih perkiraan.
+# Posisi pasangan beracuan diukur dari foto acuannya; posisi lainnya dipilih secara visual.
 pasangan:
   # Pasangan beracuan: dinilai dengan PSNR/SSIM/LPIPS
   - id: mouse_pola
@@ -35,7 +35,7 @@ pasangan:
     posisi: {tinggi: 0.18, x: 0.57, y: 0.79}   # diukur dari acuan_bg_pola.jpg
     acuan: data/raw/acuan_bg_pola.jpg
     sejajarkan: true
-    zoom: [330, 560, 200, 200]                 # tepi atas mouse
+    zoom: [275, 590, 330, 250]                 # seluruh mouse: tepi atas dan bawah
     alpha_crop:
       - {kotak: [300, 380, 200, 200], alpha: data/anotasi/mouse_alpha1.png}
 
@@ -46,7 +46,7 @@ pasangan:
     posisi: {tinggi: 0.77, x: 0.41, y: 0.93}   # diukur dari acuan_bg_yellow.jpg
     acuan: data/raw/acuan_bg_yellow.jpg
     sejajarkan: true
-    zoom: [440, 120, 200, 200]                 # sudut kanan atas buku
+    zoom: [350, 120, 220, 220]                 # sudut kanan atas buku
 
   # Tanpa acuan: dinilai visual, statistik Lab, dan responden
   - id: buku_dark
@@ -54,7 +54,7 @@ pasangan:
     bg: data/raw/bg_dark.jpg
     trimap: data/anotasi/buku_trimap.png
     posisi: {tinggi: 0.71, x: 0.44, y: 0.86}   # meniru letak buku di acuan_bg_dark.jpg (acuan ini gagal disejajarkan)
-    zoom: [460, 140, 200, 200]
+    zoom: [370, 120, 220, 220]                 # sudut kanan atas buku
 
   - id: boneka_yellow
     fg: data/raw/obj_boneka.jpg
@@ -77,11 +77,11 @@ pasangan:
     bg: data/raw/bg_dark.jpg
     trimap: data/anotasi/lampu_trimap.png
     posisi: {tinggi: 0.7, x: 0.5, y: 0.88}
-    zoom: [270, 640, 200, 200]                 # kubah transparan
+    zoom: [230, 570, 260, 200]                 # tepi atas kubah transparan
 
   - id: handuk_yellow
     fg: data/raw/obj_handuk.jpg
     bg: data/raw/bg_yellow.jpg
     trimap: data/anotasi/handuk_trimap.png
-    posisi: {tinggi: 0.3, x: 0.45, y: 0.93}
-    zoom: [180, 620, 200, 200]                 # tepi atas handuk
+    posisi: {tinggi: 0.3, x: 0.56, y: 0.93}    # handuk terpotong di foto asli, jadi ditempel ke tepi kanan
+    zoom: [280, 620, 220, 200]                 # tepi atas handuk

@@ -1,0 +1,15 @@
+pasangan,harmonization,selisih_mean_L,selisih_mean_a,selisih_mean_b,selisih_std_L,selisih_std_a,selisih_std_b
+mouse_pola,sebelum,2.7887,2.3613,4.7238,9.3106,0.4585,0.1990
+mouse_pola,sesudah,1.0384,0.6702,0.7797,1.6630,0.3061,0.5174
+buku_yellow,sebelum,7.6428,1.0360,17.6417,10.3515,11.8783,1.6893
+buku_yellow,sesudah,2.5047,0.0355,5.7442,4.7327,1.6472,4.7057
+buku_dark,sebelum,29.7086,3.0045,2.0832,2.6303,13.6542,9.2856
+buku_dark,sesudah,2.0201,0.3282,0.8470,3.7107,0.0801,1.2693
+boneka_yellow,sebelum,7.3759,2.7234,8.4459,13.5863,2.7519,3.7256
+boneka_yellow,sesudah,0.8646,0.5798,1.3812,2.4026,0.9969,0.6432
+boneka_dark,sebelum,14.6907,6.7644,7.1141,0.5763,4.5322,3.8747
+boneka_dark,sesudah,0.3434,0.0534,0.0139,0.4991,0.0193,0.0462
+lampu_dark,sebelum,38.6481,1.1540,9.8992,6.8414,0.8376,0.9131
+lampu_dark,sesudah,1.4980,0.3448,0.4139,2.4653,0.0733,0.4241
+handuk_yellow,sebelum,9.6707,6.4294,14.2616,15.5420,2.7345,8.3085
+handuk_yellow,sesudah,2.4679,1.0563,4.3048,4.6730,0.2402,0.2514
