@@ -23,4 +23,9 @@ Tanggal ditulis: 15 Desember 2026
 - Alasan (teori): ika trimap terlalu sempit (5 piksel), area unknown tidak cukup mencakup seluruh lebar tepi halus, sehingga piksel semi-transparan terpotong paksa menjadi FG/BG murni atau error tinggi. Sebaliknya, jika terlalu lebar (40–80 piksel), area unknown terlalu luas sehingga algoritma kekurangan referensi piksel FG/BG pasti di dekat objek, menyebabkan ambiguitas tinggi dan error (SAD/MSE) melonjak.
 
 ## Hipotesis vs. hasil
-<!-- Diisi setelah eksperimen, ditulis sendiri tanpa AI. -->
+Ditulis 21 Desember 2026, setelah eksperimen (sama dengan slide 10 presentasi).
+
+- H1 Salah. Feathering unggul: PSNR 21,22 vs 20,62 (mouse), survei 37 vs 13 suara.
+- H2 Benar sebagian. Selisih mean Lab turun di 7 pasangan, tetapi PSNR dan suara ikut turun (feathering 37 menjadi 14).
+- H3 Benar. Handuk krem di tembok krem dan mouse di meja gelap gagal (FG ≈ BG).
+- H4 Salah. Kurva naik terus dan minimum di 5 px, bukan 10-20 px.
