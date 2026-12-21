@@ -22,6 +22,7 @@ ablation_trimap_width: [5, 10, 20, 40, 80]
 #     acuan: data/raw/boneka_di_taman.jpg      # opsional: objek benar-benar dipotret di lokasi target
 #     sejajarkan: true                         # opsional: luruskan acuan + samakan exposure (HP sempat bergeser)
 #     zoom: [300, 200, 200, 200]               # opsional: x, y, lebar, tinggi pada komposit
+#     zoom_alpha: [x, y, w, h]                 # opsional: potongan foto objek, trimap, dan alpha
 #     alpha_crop:                              # opsional: anotasi alpha manual, koordinat pada foto fg
 #       - {kotak: [400, 150, 200, 200], alpha: data/anotasi/boneka_alpha1.png}
 
@@ -36,6 +37,7 @@ pasangan:
     acuan: data/raw/acuan_bg_pola.jpg
     sejajarkan: true
     zoom: [275, 590, 330, 250]                 # seluruh mouse: tepi atas dan bawah
+    zoom_alpha: [180, 540, 340, 200]           # tepi bawah mouse, pada foto objek
     alpha_crop:
       - {kotak: [300, 380, 200, 200], alpha: data/anotasi/mouse_alpha1.png}
 
@@ -78,6 +80,7 @@ pasangan:
     trimap: data/anotasi/lampu_trimap.png
     posisi: {tinggi: 0.7, x: 0.5, y: 0.88}
     zoom: [230, 570, 260, 200]                 # tepi atas kubah transparan
+    zoom_alpha: [150, 600, 340, 200]           # kubah transparan, pada foto objek
 
   - id: handuk_yellow
     fg: data/raw/obj_handuk.jpg
@@ -85,3 +88,4 @@ pasangan:
     trimap: data/anotasi/handuk_trimap.png
     posisi: {tinggi: 0.3, x: 0.56, y: 0.93}    # handuk terpotong di foto asli, jadi ditempel ke tepi kanan
     zoom: [280, 620, 220, 200]                 # tepi atas handuk
+    zoom_alpha: [30, 460, 340, 200]            # tepi kiri atas handuk, pada foto objek

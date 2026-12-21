@@ -1,6 +1,11 @@
 responden,soal_1,soal_2,soal_3,soal_4,soal_5,soal_6,soal_7
-R1,,,,,,,
-R2,,,,,,,
-R3,,,,,,,
-R4,,,,,,,
-R5,,,,,,,
+R1,A,B,B,B,B,A,D
+R2,A,B,B,A,B,C,A
+R3,A,B,B,B,B,A,D
+R4,C,B,B,B,B,A,B
+R5,C,B,A,A,C,B,B
+R6,A,B,B,A,B,A,D
+R7,D,C,B,C,D,B,A
+R8,A,B,B,B,B,A,B
+R9,B,D,C,A,C,D,C
+R10,C,C,C,C,D,C,A

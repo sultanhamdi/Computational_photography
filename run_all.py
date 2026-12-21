@@ -100,6 +100,10 @@ def proses(pasangan, cfg, akar, out, tabel):
     if pasangan.get("zoom"):
         gambar.grid(out / "gambar" / f"{nama}_zoom.png",
                     {j: potong(img, pasangan["zoom"]) for j, img in hasil.items()}, kolom=len(hasil))
+    if pasangan.get("zoom_alpha"):  # koordinat pada foto objek, untuk melihat tepi alpha dari dekat
+        gambar.grid(out / "gambar" / f"{nama}_zoom_alpha.png",
+                    {j: potong(img, pasangan["zoom_alpha"]) for j, img in
+                     (("Foto objek", fg), ("Trimap", trimap), ("Alpha", r["alpha"]))}, kolom=3)
     for metode, img in r["komposit"].items():
         simpan(out / "komposit" / nama / (metode.lower().replace(" + ", "_") + ".png"), img)
 
@@ -132,6 +136,11 @@ def main(argv=None):
         if nama == "ablation":
             gambar.grafik_ablation(args.out / "gambar" / "ablation.png", df)
     tulis_hasil(Path(__file__).parent / "survei", args.out / "tabel")
+
+    # Kolase data untuk slide 3: setiap foto bersebelahan dengan frame NRP-nya
+    foto = sorted((args.config.resolve().parent / "data" / "raw").glob("*.jpg"))
+    if foto:
+        gambar.grid(args.out / "gambar" / "kolase_data.png", {f.stem: baca_rgb(f, 400) for f in foto}, kolom=6)
     print("\nSelesai. Hasil ada di", args.out)
 
 
