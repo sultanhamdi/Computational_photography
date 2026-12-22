@@ -12,6 +12,10 @@ NRP **5054241013**: D1 = 3, D2 = 1, D3 = 0
 | D2 = 1 | 1 mod 3 = 1 | Poisson blending `cv2.NORMAL_CLONE` |
 | D3 = 0 | 0 mod 2 = 0 | Closed-form matting dengan trimap buatan sendiri |
 
+## Video demo
+
+https://drive.google.com/file/d/1pq4k8QRkAIwsaY_6aZzoWbUWzRCGbT_K/view?usp=sharing
+
 ## Instalasi
 
 Diuji dengan Python 3.12 di Windows.
