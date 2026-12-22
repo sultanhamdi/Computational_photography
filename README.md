@@ -67,6 +67,6 @@ Survei responden: `python survei.py` membuat soal berurutan acak di `survei/`. S
 
 Semua foto di `data/raw/` saya potret sendiri di rumah pada 15-16 Desember 2026 dengan kamera HP, dan tidak ada yang dibuat dengan AI generatif. Tidak ada orang lain yang tampak di foto. Jari yang memegang kertas NRP di `bg_dark_nrp.jpg`, `obj_lampu_nrp.jpg`, dan `obj_mouse_nrp.jpg` adalah tangan saya sendiri, jadi tidak diperlukan izin dari pihak lain.
 
-EXIF foto memuat lokasi GPS, sehingga repositori ini dibuat private.
+EXIF foto dibiarkan utuh sesuai ketentuan tugas, termasuk lokasi GPS. Repositori ini public, sehingga lokasi tersebut dapat dilihat siapa saja yang mengunduh fotonya.
 
 Survei kualitatif diisi 10 responden secara sukarela lewat Google Form. Nama tidak wajib diisi, dan `survei/suara.csv` hanya menyimpan jawaban tanpa identitas.
